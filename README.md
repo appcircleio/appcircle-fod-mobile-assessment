@@ -13,3 +13,13 @@ Submits a Fortify on Demand Mobile Assessment
 - `AC_FOD_FRAMEWORK_TYPE`: Framework Type. Framework type for this mobile assessment.
 - `AC_FOD_PLATFORM_TYPE`: Platform Type. Platform type for this mobile assessment.
 - `AC_FOD_FILE_PATH`: Path to apk/ipa. Full path of the artifact.
+
+## Running tests
+
+Requires [RSpec](https://rspec.info) gem and Ruby standard library (Coverage, JSON, Net::HTTP). No Gemfile or Bundler needed.
+
+```bash
+ruby test/test_main.rb
+```
+
+A coverage report is printed at the end of each run.
