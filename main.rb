@@ -129,31 +129,33 @@ rescue StandardError => e
   throw "Error during upload #{e}"
 end
 
-release_id = ENV['AC_FOD_RELEASE_ID']
-assessment_type = ENV['AC_FOD_ASSESSMENT_TYPE']
-fod_file_path = ENV['AC_FOD_FILE_PATH']
+if __FILE__ == $PROGRAM_NAME
+  release_id = ENV['AC_FOD_RELEASE_ID']
+  assessment_type = ENV['AC_FOD_ASSESSMENT_TYPE']
+  fod_file_path = ENV['AC_FOD_FILE_PATH']
 
-puts 'Authenticating...'
-auth = authentication(client)
-puts 'Authenticated.'
+  puts 'Authenticating...'
+  auth = authentication(client)
+  puts 'Authenticated.'
 
-puts 'Checking compatible assessments...'
-results = assessment_types(client, auth, release_id, assessment_type)
+  puts 'Checking compatible assessments...'
+  results = assessment_types(client, auth, release_id, assessment_type)
 
-assessment_type_id = nil
-frequency_type = nil
-is_remediation = 'false'
-results['items'].each do |at|
-  next unless assessment_type == at['frequencyType']
+  assessment_type_id = nil
+  frequency_type = nil
+  is_remediation = 'false'
+  results['items'].each do |at|
+    next unless assessment_type == at['frequencyType']
 
-  assessment_type_id = at['assessmentTypeId']
-  frequency_type = at['frequencyType']
-  is_remediation = 'true' if at['isRemediation'] == true
-end
+    assessment_type_id = at['assessmentTypeId']
+    frequency_type = at['frequencyType']
+    is_remediation = 'true' if at['isRemediation'] == true
+  end
 
-if assessment_type_id.nil?
-  throw "Can't find compatible assessment"
-else
-  puts 'Compatible assessment found. Uploading...'
-  upload(auth, fod_file_path, assessment_type_id, frequency_type, is_remediation)
+  if assessment_type_id.nil?
+    throw "Can't find compatible assessment"
+  else
+    puts 'Compatible assessment found. Uploading...'
+    upload(auth, fod_file_path, assessment_type_id, frequency_type, is_remediation)
+  end
 end
